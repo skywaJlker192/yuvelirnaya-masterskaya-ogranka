@@ -1,7 +1,7 @@
 /* Единая точка GA4. До создания собственного ресурса сохраняется безопасный placeholder. */
 (() => {
   'use strict';
-  const GA_MEASUREMENT_ID = 'G-XXXXXXXXXX';
+  const GA_MEASUREMENT_ID = 'G-YE8RNMXKEG';
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
