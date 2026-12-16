@@ -1,11 +1,3 @@
 # Скриншоты проекта
 
-Сюда сохраняются только фактические снимки экрана:
-- `ga4/` — события и параметры в DebugView;
-- `utm/` — URL после перехода из публикации и проверка UTM;
-- `instagram/` — комментарии, ManyChat и Direct;
-- `reports/`, `explore/` — отчёты и исследования GA4;
-- `datalens/` — вкладки дашборда;
-- `lighthouse/` — мобильный Lighthouse.
-
-Не добавлять макеты, сгенерированные изображения или фиктивные скриншоты в качестве доказательств работы интеграций.
+<img width="1486" height="760" alt="duplicatetrue" src="https://github.com/user-attachments/assets/96232b62-1a2f-4fb0-abae-06731f0eba2b" />
