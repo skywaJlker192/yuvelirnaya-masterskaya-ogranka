@@ -64,7 +64,14 @@
     <button class="quick-view" type="button" data-quick-view="${p[0]}">Быстрый просмотр <span>↗</span></button></div>
     <div class="product-info"><div><h3>${p[1]}</h3><p>${metalLabels[p[3]]} <i>·</i> ${p[4]} мм</p></div><span class="product-code">${p[0]}</span></div>
     <p class="product-description">${p[5]}</p></article>`;
-  const renderProducts = (node,list) => { if (node) node.innerHTML = list.map(card).join(''); };
+  const renderProducts = (node,list) => {
+    if (!node) return;
+    node.innerHTML = list.map(card).join('');
+    [...node.querySelectorAll('.product-card')].forEach((el,index)=>{
+      el.style.setProperty('--card-order',index);
+      el.classList.add('card-enter');
+    });
+  };
 
   const catalog = $('#catalog-products');
   if (catalog) {
@@ -98,7 +105,13 @@
     }
     if(e.target.closest('[data-modal-close]')){$('#product-modal')?.classList.remove('is-open');document.body.classList.remove('modal-open');}
   });
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#product-modal')?.classList.remove('is-open');document.body.classList.remove('modal-open');}});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      $('#product-modal')?.classList.remove('is-open');
+      document.body.classList.remove('modal-open');
+      if(nav?.classList.contains('is-open')){nav.classList.remove('is-open');menu?.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');}
+    }
+  });
   syncFav();
 
   // Official price matrix from the client brief.
@@ -118,7 +131,14 @@
       const engraving=$('#builder-engraving')?.checked||false;
       const total=calc(metal,width,stone,engraving);
       $('#single-price').textContent=money(total);$('#pair-price').textContent=money(total*2);
-      const ring=$('.preview-ring');if(ring){ring.classList.toggle('silver-ring',metal==='silver925');ring.classList.toggle('has-stone',stone!=='none');ring.style.setProperty('--ring-width',`${width*5+5}px`);}
+      const ring=$('.preview-ring');if(ring){
+        ring.classList.toggle('silver-ring',metal==='silver925');
+        ring.classList.toggle('has-stone',stone!=='none');
+        ring.style.setProperty('--ring-width',`${width*5+5}px`);
+        const visual=stone==='none'?'img/hero-still.webp':'img/diamond-ring-editorial.webp';
+        if(ring.getAttribute('src')!==visual)ring.setAttribute('src',visual);
+        ring.style.transform=`scale(${1+(width-3)*0.012})`;
+      }
       const details={metal,width_mm:width,stone,engraving,total_price:total};storeBuild(details);
       if(track && window.ogrankaTrack)window.ogrankaTrack('ring_build',{metal,width_mm:width,stone,total_price:total});
     };
@@ -133,9 +153,17 @@
     if(!mini)return;
     const metal=$('#mini-metal').value,width=Number($('#mini-width').value),stone=$('#mini-stone').value,engraving=$('#mini-engraving').checked;
     const total=calc(metal,width,stone,engraving);mini.textContent=money(total);$('#mini-width-value').textContent=`${width} мм`;
-    $('#mini-ring-preview')?.classList.toggle('silver-ring',metal==='silver925');
-    $('#mini-ring-preview')?.classList.toggle('has-stone',stone!=='none');
-    $('#mini-ring-preview')?.style.setProperty('--ring-width',`${width*4+8}px`);
+    const miniPreview=$('#mini-ring-preview');
+    miniPreview?.classList.toggle('silver-ring',metal==='silver925');
+    miniPreview?.classList.toggle('has-stone',stone!=='none');
+    if(miniPreview){
+      const scale=1+(width-3)*0.018;
+      miniPreview.style.transform=`scale(${scale})`;
+      miniPreview.style.setProperty('--ring-width',`${width*4+8}px`);
+      const visual=stone==='none'?'img/hero-still.webp':'img/diamond-ring-editorial.webp';
+      if(miniPreview.getAttribute('src')!==visual)miniPreview.setAttribute('src',visual);
+      miniPreview.setAttribute('alt',`${metal==='gold585'?'Золото 585':'Серебро 925'}, ширина ${width} мм, ${stone==='none'?'без камня':'с камнем'}`);
+    }
     storeBuild({metal,width_mm:width,stone,engraving,total_price:total});
     if(track && window.ogrankaTrack)window.ogrankaTrack('ring_build',{metal,width_mm:width,stone,total_price:total});
   };
