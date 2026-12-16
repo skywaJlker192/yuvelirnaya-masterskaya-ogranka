@@ -135,8 +135,9 @@
         ring.classList.toggle('silver-ring',metal==='silver925');
         ring.classList.toggle('has-stone',stone!=='none');
         ring.style.setProperty('--ring-width',`${width*5+5}px`);
-        const visual=stone==='none'?'img/hero-still.webp':'img/diamond-ring-editorial.webp';
+        const visual=stone==='none'?'img/catalog-plain-band.webp':'img/ring-detail-editorial.webp';
         if(ring.getAttribute('src')!==visual)ring.setAttribute('src',visual);
+        ring.setAttribute('alt', `${metal==='gold585'?'Золото 585':'Серебро 925'}, ширина ${width} мм, ${stone==='none'?'без камня':'с камнем'}`);
         ring.style.transform=`scale(${1+(width-3)*0.012})`;
       }
       const details={metal,width_mm:width,stone,engraving,total_price:total};storeBuild(details);
@@ -160,7 +161,7 @@
       const scale=1+(width-3)*0.018;
       miniPreview.style.transform=`scale(${scale})`;
       miniPreview.style.setProperty('--ring-width',`${width*4+8}px`);
-      const visual=stone==='none'?'img/hero-still.webp':'img/diamond-ring-editorial.webp';
+      const visual=stone==='none'?'img/catalog-plain-band.webp':'img/ring-detail-editorial.webp';
       if(miniPreview.getAttribute('src')!==visual)miniPreview.setAttribute('src',visual);
       miniPreview.setAttribute('alt',`${metal==='gold585'?'Золото 585':'Серебро 925'}, ширина ${width} мм, ${stone==='none'?'без камня':'с камнем'}`);
     }
