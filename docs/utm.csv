@@ -1,0 +1,13 @@
+number,channel,placement,utm_source,utm_medium,utm_campaign,utm_content,page,full_url,short_url,publication_url,publication_date
+U-01,Instagram,ссылка в шапке профиля,instagram,social,wedding_2027,bio,index.html,,,,
+U-02,Instagram,автоответ под Reel (ManyChat),instagram,social,wedding_2027,reel_casting_01,ring-size.html,,,,
+U-03,Instagram,автоответ ветка САМИ,instagram,social,workshop_2026,reel_casting_01_diy,workshop.html,,,,
+U-04,Instagram,ссылка-стикер Собери своё кольцо,instagram,social,wedding_2027,constructor_story_01,constructor.html,,,,
+U-05,ВКонтакте,пост в сообществе,vk,social,wedding_2027,post_01,rings.html,,,,
+U-06,ВКонтакте,группа свадебных организаторов,vk,referral,wedding_2027,wedding_group,constructor.html,,,,
+U-07,Telegram,пост в канале,telegram,social,wedding_2027,post_01,constructor.html,,,,
+U-08,Telegram,пост о мастер-классе,telegram,social,workshop_2026,workshop_post_01,workshop.html,,,,
+U-09,YouTube,описание видео,youtube,social,wedding_2027,video_01,rings.html,,,,
+U-10,Блогер 1,ссылка у свадебного блогера,,affiliate,wedding_2027,story_01,constructor.html,,,,
+U-11,Блогер 2,ссылка у фотографа-партнёра,,affiliate,wedding_2027,post_01,rings.html,,,,
+U-12,Футляры,QR-код на вкладыше,box_qr,qr,care_2027,jewelry_box,engraving.html,,,,
