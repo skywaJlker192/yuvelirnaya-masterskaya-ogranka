@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   // Вставьте URL опубликованного Apps Script Web App на этапе подключения заявок.
-  const APP_SCRIPT_URL = '';
+  const APP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyI-38mx0uyBry5tL7oGlrcgqNkdTx5qVoA1DY45JLm4EwYAY34TTA6qIGQdtE9PE1j/exec';
   const form=document.getElementById('lead-form');
   if(!form)return;
   const status=document.getElementById('form-status');
