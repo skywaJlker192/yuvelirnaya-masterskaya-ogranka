@@ -30,6 +30,47 @@
     document.dispatchEvent(new CustomEvent('ogranka:analytics', { detail: { name, params: safe } }));
   };
   window.ogrankaTrack = emit;
+  window.ogrankaTrackAndWait = (name, params = {}, timeout = 2000) => {
+  if (!/^[a-z][a-z0-9_]{0,39}$/.test(name)) {
+    return Promise.resolve(false);
+  }
+
+  const safe = {};
+
+  for (const [key, value] of Object.entries(params)) {
+    if (value === undefined || value === null) continue;
+    if (/^(name|phone|email|full_name|address)$/i.test(key)) continue;
+
+    safe[key] = typeof value === 'number'
+      ? value
+      : String(value).slice(0, 100);
+  }
+
+  return new Promise(resolve => {
+    let finished = false;
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      resolve(true);
+    };
+
+    window.gtag('event', name, {
+      ...safe,
+      send_to: GA_MEASUREMENT_ID,
+      event_callback: finish,
+      event_timeout: timeout
+    });
+
+    document.dispatchEvent(
+      new CustomEvent('ogranka:analytics', {
+        detail: { name, params: safe }
+      })
+    );
+
+    window.setTimeout(finish, timeout + 500);
+  });
+};
 
   document.addEventListener('click', (event) => {
     const el = event.target.closest('[data-event]');
