@@ -63,7 +63,6 @@ UTM-проверки:
 | Требования | [docs/requirements.md](docs/requirements.md) |
 | Реестр UTM-ссылок | [docs/utm.csv](docs/utm.csv) |
 | Схема интеграций | [docs/scheme.png](docs/scheme.png) |
-| Речь для защиты | [docs/speech.md](docs/speech.md) |
 | План презентации | [docs/slides_plan.md](docs/slides_plan.md) |
 | Чек-лист доказательств | [docs/evidence_checklist.md](docs/evidence_checklist.md) |
 | Оставшиеся задачи | [docs/remaining_work.md](docs/remaining_work.md) |
