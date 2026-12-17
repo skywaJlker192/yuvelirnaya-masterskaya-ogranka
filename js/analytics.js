@@ -6,7 +6,7 @@
   window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
 
-  const validId = /^G-[A-Z0-9]{6,}$/.test(GA_MEASUREMENT_ID) && !GA_MEASUREMENT_ID.includes('X');
+  const validId = /^G-[A-Z0-9]{6,}$/.test(GA_MEASUREMENT_ID);
   if (validId) {
     const script = document.createElement('script');
     script.async = true;
