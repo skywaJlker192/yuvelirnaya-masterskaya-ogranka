@@ -1,36 +1,87 @@
-# Учебная практика — ТЗ-25/2026 · «Огранка»
+# Ювелирная мастерская «Огранка»
 
-> Пакет подготовлен по фактически проверенным результатам проекта. Не подтверждённые интеграции и аналитические показатели отмечены отдельно; условные числа нельзя выдавать за данные GA4.
+Учебный проект по техническому заданию **ТЗ-25/2026**.
 
-| Материал | Ссылка |
+**Сайт:** [Открыть опубликованный проект](https://yuvelirnaya-masterskaya-ogranka.vercel.app/)
+
+## О проекте
+
+«Огранка» — сайт ювелирной мастерской, специализирующейся на изготовлении обручальных и помолвочных колец.
+
+Проект объединяет каталог изделий, интерактивный конструктор колец с предварительным расчётом стоимости, раздел гравировки, информацию о мастер-классах и форму записи.
+
+## Основные возможности
+
+- Каталог колец с фильтрами и карточками изделий.
+- Конструктор колец с выбором металла, ширины и дополнительных параметров.
+- Расчёт предварительной стоимости изделия.
+- Раздел гравировки и мастер-классов.
+- Форма записи на примерку и мастер-класс.
+- Передача заявок в Google Sheets через Google Apps Script.
+- Отслеживание действий пользователей с помощью Google Analytics 4.
+- UTM-разметка для определения источников переходов.
+
+## Технологии
+
+| Технология | Назначение |
 |---|---|
-| Репозиторий проекта | https://github.com/skywaJlker192/yuvelirnaya-masterskaya-ogranka |
-| Сайт проекта | https://yuvelirnaya-masterskaya-ogranka.vercel.app/ |
-| Репозиторий учебной практики (переименовать в `winter-practice-2026`) | https://github.com/skywaJlker192/winter-practice-2026-template |
+| HTML5 | Структура страниц |
+| CSS3 | Стилизация и адаптивная вёрстка |
+| JavaScript | Интерактивность и логика |
+| Vercel | Публикация сайта |
+| Google Analytics 4 | Веб-аналитика |
+| Google Tag Assistant | Проверка аналитики |
+| Google Apps Script | Обработка заявок |
+| Google Sheets | Хранение заявок |
+
+## Аналитика и интеграции
+
+Идентификатор измерения GA4: `G-YE8RNMXKEG`.
+
+В DebugView проверены события:
+- `page_view`;
+- `click`;
+- `ring_build`;
+- `ring_filter`.
+
+Контрольный сценарий конструктора И-13: золото 585, ширина 3 мм, гравировка. Итоговая стоимость — **27 500 ₽**.
+
+Интеграция формы с Google Sheets проверена на тестовой заявке. Реализована защита от повторной записи по `request_id`.
+
+UTM-проверки:
+- U-01 — параметры дошли до сохранённой тестовой заявки в Google Sheets.
+- U-04 — все четыре параметра корректно заполнили скрытые поля формы.
+
+Событие `generate_lead` предусмотрено в коде, но его появление в DebugView отдельно пока не подтверждено. Полноценный дашборд DataLens/Looker Studio ещё не создан.
+
+## Документация проекта
+
+| Документ | Ссылка |
+|---|---|
 | Отчёт по проекту | [docs/report.md](docs/report.md) |
 | Описание проекта | [docs/opisanie.md](docs/opisanie.md) |
-| Реестр UTM | [docs/utm.csv](docs/utm.csv) |
+| Требования | [docs/requirements.md](docs/requirements.md) |
+| Реестр UTM-ссылок | [docs/utm.csv](docs/utm.csv) |
 | Схема интеграций | [docs/scheme.png](docs/scheme.png) |
-| Презентация PDF | [presentation/zashchita.pdf](presentation/zashchita.pdf) |
-| Редактируемая презентация | [presentation/zashchita.pptx](presentation/zashchita.pptx) |
-| План слайдов и доклада | [prezentaciya.md](prezentaciya.md) |
-| Бланк сдачи | [kursovaya.md](kursovaya.md) |
-| Чек-лист скриншотов | [work/day-03/screens/README.md](work/day-03/screens/README.md) |
+| Речь для защиты | [docs/speech.md](docs/speech.md) |
+| План презентации | [docs/slides_plan.md](docs/slides_plan.md) |
+| Чек-лист доказательств | [docs/evidence_checklist.md](docs/evidence_checklist.md) |
+| Оставшиеся задачи | [docs/remaining_work.md](docs/remaining_work.md) |
+| Скриншоты | [screens/README.md](screens/README.md) |
 
-## Важные подтверждённые факты
+## Учебная практика
 
-- GA4 Measurement ID сайта «Огранка»: `G-YE8RNMXKEG`.
-- В DebugView наблюдались `page_view`, `click`, `ring_build`, `ring_filter`.
-- Для контрольной конфигурации И-13 получено `total_price = 27500` ₽.
-- Одна тестовая заявка сохранена в Google Sheets; `request_id` сформирован, статус вручную изменён с `new` на `issued`.
-- Повторная отправка того же `request_id` вернула `duplicate: true`; второй строки не добавлено.
+Отдельный репозиторий с отчётами по парам и скриншотами:
 
-## Что ещё не завершено
+[Открыть репозиторий учебной практики](https://github.com/skywaJlker192/winter-practice-2026-template)
 
-- Не подтверждён `generate_lead` в DebugView/Realtime.
-- Не создан дашборд DataLens/Looker Studio.
-- Автоответ Instagram/ManyChat не настроен.
-- Нет фактической выгрузки чисел по трафику, каналам и воронке.
-- В репозитории проекта требуется добавить реальные скриншоты интерфейса и аналитики, заполнить README ссылками и создать `docs/opisanie.md` (этот файл в пакете — готовое содержимое для загрузки).
+Результаты третьего дня:
 
-В профиле GitHub также есть отдельный учебный репозиторий GA4 Lab: https://github.com/skywaJlker192/ga4-analytics-lab-skywalker. Его Measurement ID `G-48G8X0T713` относится к другому учебному сайту, а не к «Огранке».
+- [Пара 1 — Подключение GA4](https://github.com/skywaJlker192/winter-practice-2026-template/tree/main/work/day-03/pair-01)
+- [Пара 2 — События GA4](https://github.com/skywaJlker192/winter-practice-2026-template/tree/main/work/day-03/pair-02)
+- [Пара 3 — Google Sheets и Apps Script](https://github.com/skywaJlker192/winter-practice-2026-template/tree/main/work/day-03/pair-03)
+- [Пара 4 — UTM-разметка](https://github.com/skywaJlker192/winter-practice-2026-template/tree/main/work/day-03/pair-04)
+
+---
+
+**Статус:** основной сайт опубликован, базовые аналитические события и интеграция заявок проверены. Незавершённые проверки отдельно указаны в документации.
