@@ -9,3 +9,4 @@
 <img width="795" height="744" alt="ga4-debugview-events" src="https://github.com/user-attachments/assets/f16efbb8-53f0-4443-9795-3418cd184e70" />
 <img width="1531" height="926" alt="google-sheets-new-lead" src="https://github.com/user-attachments/assets/18bed433-6881-498c-a4fe-0284a82f5902" />
 
+<img width="932" height="569" alt="utm-browser-check-10-of-10" src="https://github.com/user-attachments/assets/58187507-24c7-4d70-b7f5-a0f8139073cf" />
