@@ -52,8 +52,25 @@
       const result=await response.json();
       if(!result.ok)throw new Error(result.error||'Приёмник отклонил заявку');
       sessionStorage.setItem('ogranka_request_id',data.request_id);
-      if(window.ogrankaTrack)window.ogrankaTrack('generate_lead',{lead_type:data.lead_type,lead_metal:data.metal,value:Number(data.total_price)||0,currency:'RUB'});
-      location.href='thanks.html';
+      const leadParams = {
+  lead_type: data.lead_type,
+  lead_metal: data.metal,
+  value: Number(data.total_price) || 0,
+  currency: 'RUB'
+};
+
+if (window.ogrankaTrackAndWait) {
+  await window.ogrankaTrackAndWait(
+    'generate_lead',
+    leadParams,
+    2000
+  );
+} else if (window.ogrankaTrack) {
+  window.ogrankaTrack('generate_lead', leadParams);
+  await new Promise(resolve => setTimeout(resolve, 2000));
+}
+
+location.href = 'thanks.html';
     }catch(error){
       status.textContent=error.message||'Не удалось отправить заявку. Попробуйте ещё раз.';
       if(window.ogrankaTrack)window.ogrankaTrack('form_error',{field_name:'form',error_type:'server'});
