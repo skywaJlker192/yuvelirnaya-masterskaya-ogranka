@@ -150,3 +150,49 @@ body{background:#080706;color:var(--v6-cream)}
  .reference-hero-photo img,.editorial-marquee-track{animation:none!important}
  [data-v5-reveal]{opacity:1!important;transform:none!important;transition:none!important}
 }
+
+/* Homepage tuned to the supplied Ogранка references. */
+.site-header .nav-wrap{gap:clamp(18px,2.4vw,38px)}
+.site-header .brand{min-width:250px}
+.site-header .main-nav{flex:1;justify-content:center;gap:clamp(18px,2.6vw,42px)}
+.site-header .main-nav a{font-size:12px;white-space:nowrap}
+.site-header .nav-appointment{font-size:12px;padding:11px 22px}
+.reference-hero{height:clamp(600px,65vh,690px);min-height:600px;max-height:690px}
+.reference-hero-photo{left:31%}
+.reference-hero-photo img{object-position:55% 48%}
+.reference-hero-content{padding-bottom:40px}
+.reference-hero-copy{width:min(57%,700px)}
+.reference-kicker{font-size:10px;letter-spacing:.13em}
+.reference-hero h1{font-size:clamp(64px,5.25vw,82px);line-height:.91;letter-spacing:-.055em;max-width:680px}
+.reference-hero h1 em{color:#f4eee8}
+.reference-lead{font-size:16px;line-height:1.55;max-width:470px}
+.reference-proof{display:none}
+.reference-scroll{display:none}
+.reference-trust{margin-top:-40px;border-radius:26px}
+.reference-trust-inner{min-height:92px}
+.reference-trust-item,.reference-trust-social{padding-inline:clamp(14px,2vw,30px)}
+.reference-trust-item b,.reference-trust-social b{font-size:15px}
+.reference-trust-item small,.reference-trust-social small{font-size:11px}
+.reference-feature{padding-top:48px}
+.reference-feature-grid{grid-template-columns:minmax(225px,.78fr) minmax(345px,1.02fr) minmax(360px,1.08fr);gap:20px}
+.reference-feature-copy{align-self:center}
+.reference-feature-copy h2{font-size:clamp(45px,4vw,62px);line-height:.98}
+.reference-maker-image{height:178px}
+.reference-couple-card{min-height:360px}
+.reference-couple-title{font-size:clamp(30px,2.4vw,39px)}
+@media(max-width:1100px){
+ .site-header .brand{min-width:190px}.site-header .main-nav{gap:14px}.site-header .main-nav a{font-size:10px}
+ .reference-hero h1{font-size:clamp(59px,7vw,76px)}
+ .reference-feature-grid{grid-template-columns:minmax(185px,.7fr) minmax(310px,1fr);gap:18px}
+ .reference-couple-card{grid-column:1/-1;min-height:320px}
+}
+@media(max-width:800px){
+ .reference-hero{height:auto;min-height:820px;max-height:none}
+ .reference-hero-photo{left:0;top:270px;bottom:40px}
+ .reference-hero-content{padding-top:58px;padding-bottom:50px}
+ .reference-hero-copy{width:100%;max-width:650px}
+ .reference-hero h1{font-size:clamp(56px,10.5vw,78px)}
+ .reference-lead{font-size:14px;max-width:390px}
+ .reference-feature-grid{grid-template-columns:1fr}
+ .reference-couple-card{grid-column:auto;min-height:390px}
+}
